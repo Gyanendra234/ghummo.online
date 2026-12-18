@@ -218,7 +218,8 @@ ALIAS={"neer-garh-waterfall":["neer"]};
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function tryImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(src)};im.onerror=function(){res(null)};im.src=src})}
 var PHOTOS={
-  "neer-garh-waterfall":["NEER/neer1.png","NEER/neer2.png","NEER/neer3.png"]
+  "neer-garh-waterfall":["NEER/neer1.png","NEER/neer2.png","NEER/neer3.png"],
+  "tapovan":["TAPOVAN/tapovan1.png","TAPOVAN/tapovan2.png","TAPOVAN/tapovan3.png"]
 };
 function getPhotos(place,city){
   return Promise.resolve(PHOTOS[slug(place)]||[]);
