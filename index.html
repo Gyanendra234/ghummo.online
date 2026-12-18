@@ -217,27 +217,11 @@ var cache={},SLIDE_MS=3000,PHOTO_DIR="photos",MAX_PHOTOS=8,EXTS=["jpg","jpeg","p
 ALIAS={"neer-garh-waterfall":["neer"]};
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function tryImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(src)};im.onerror=function(){res(null)};im.src=src})}
-function probe(sl,i){
-  var bases=[sl].concat(ALIAS[sl]||[]),names=[];
-  bases.forEach(function(b){EXTS.forEach(function(e){
-    [PHOTO_DIR+"/"+b, b+"/"+b, b.toUpperCase()+"/"+b, b.charAt(0).toUpperCase()+b.slice(1)+"/"+b, b].forEach(function(p){
-      names.push(p+"-"+i+"."+e);
-      names.push(p+i+"."+e);
-      if(i==1)names.push(p+"."+e);
-    });
-    names.push(b+"/"+i+"."+e);names.push(b.toUpperCase()+"/"+i+"."+e);
-  })});
-  return Promise.all(names.map(tryImg)).then(function(r){return r.filter(Boolean)[0]||null});
-}
+var PHOTOS={
+  "neer-garh-waterfall":["NEER/neer1.png","NEER/neer2.png","NEER/neer3.png"]
+};
 function getPhotos(place,city){
-  var sl=slug(place);
-  if(cache[sl])return cache[sl];
-  function next(i,acc){
-    if(i>MAX_PHOTOS)return acc;
-    return probe(sl,i).then(function(u){if(!u)return acc;acc.push(u);return next(i+1,acc)});
-  }
-  cache[sl]=next(1,[]);
-  return cache[sl];
+  return Promise.resolve(PHOTOS[slug(place)]||[]);
 }
 function loadPhotos(){
   document.querySelectorAll(".ph:not(.loaded)").forEach(function(el){
