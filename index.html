@@ -38,7 +38,12 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;padding-bottom:56px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .card .body{padding:16px 18px 18px}
-.ph{height:170px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff;background-size:cover;background-position:center}
+.ph{position:relative;overflow:hidden;height:190px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}
+.slide.on{opacity:1}
+.dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5)}
+.dots i.on{background:#fff}
 .ph.loaded{font-size:0}
 .card.hit{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .card h3{font-size:20px;font-weight:700;margin:6px 0 6px}
@@ -208,27 +213,69 @@ function render(){
   out.innerHTML=html;
   loadPhotos();
 }
-
-var cache={};
-function getPhoto(place,city){
-  var k=place+"|"+city;
-  if(cache[k])return cache[k];
-  var u="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrlimit=3&gsrsearch="+encodeURIComponent(place+" "+city)+"&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*";
-  cache[k]=fetch(u).then(function(r){return r.json()}).then(function(j){
-    var pg=j.query&&j.query.pages?Object.keys(j.query.pages).map(function(i){return j.query.pages[i]}).sort(function(a,b){return a.index-b.index}):[];
-    for(var i=0;i<pg.length;i++){if(pg[i].thumbnail)return pg[i].thumbnail.source}
-    return null;
-  }).catch(function(){return null});
-  return cache[k];
+var cache={},SLIDE_MS=3000,PHOTO_DIR="photos",MAX_PHOTOS=8,EXTS=["jpg","jpeg","png","webp"],
+ALIAS={"neer-garh-waterfall":["neer"]};
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
+function tryImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(src)};im.onerror=function(){res(null)};im.src=src})}
+function probe(sl,i){
+  var bases=[sl].concat(ALIAS[sl]||[]),names=[];
+  bases.forEach(function(b){EXTS.forEach(function(e){
+    [PHOTO_DIR+"/"+b, b+"/"+b, b.toUpperCase()+"/"+b, b.charAt(0).toUpperCase()+b.slice(1)+"/"+b, b].forEach(function(p){
+      names.push(p+"-"+i+"."+e);
+      names.push(p+i+"."+e);
+      if(i==1)names.push(p+"."+e);
+    });
+    names.push(b+"/"+i+"."+e);names.push(b.toUpperCase()+"/"+i+"."+e);
+  })});
+  return Promise.all(names.map(tryImg)).then(function(r){return r.filter(Boolean)[0]||null});
+}
+function getPhotos(place,city){
+  var sl=slug(place);
+  if(cache[sl])return cache[sl];
+  function next(i,acc){
+    if(i>MAX_PHOTOS)return acc;
+    return probe(sl,i).then(function(u){if(!u)return acc;acc.push(u);return next(i+1,acc)});
+  }
+  cache[sl]=next(1,[]);
+  return cache[sl];
 }
 function loadPhotos(){
   document.querySelectorAll(".ph:not(.loaded)").forEach(function(el){
-    getPhoto(el.dataset.place,el.dataset.city).then(function(src){
-      if(!src)return;
-      var im=new Image();im.onload=function(){el.style.backgroundImage="url('"+src+"')";el.classList.add("loaded")};im.src=src;
+    getPhotos(el.dataset.place,el.dataset.city).then(function(urls){
+      var ok=[],left=urls.length;
+      if(!left)return;
+      urls.forEach(function(src){
+        var im=new Image();
+        im.onload=function(){ok.push(src);done()};
+        im.onerror=done;
+        im.src=src;
+      });
+      function done(){
+        if(--left>0)return;
+        if(!ok.length||!document.body.contains(el))return;
+        el.classList.add("loaded");
+        el.innerHTML=ok.map(function(u,i){return '<div class="slide'+(i?'':' on')+'" style="background-image:url(\''+u+'\')"></div>'}).join("")+
+          (ok.length>1?'<div class="dots">'+ok.map(function(u,i){return '<i'+(i?'':' class="on"')+'></i>'}).join("")+'</div>':"");
+        el.dataset.n=ok.length;el.dataset.i=0;
+        el.onmouseenter=function(){el.dataset.pause=1};
+        el.onmouseleave=function(){delete el.dataset.pause};
+      }
     });
   });
 }
+function nextSlide(el){
+  var n=+el.dataset.n,i=+el.dataset.i,j=(i+1)%n;
+  var sl=el.querySelectorAll(".slide"),dt=el.querySelectorAll(".dots i");
+  sl[i].classList.remove("on");sl[j].classList.add("on");
+  if(dt.length){dt[i].classList.remove("on");dt[j].classList.add("on")}
+  el.dataset.i=j;
+}
+setInterval(function(){
+  document.querySelectorAll(".ph.loaded").forEach(function(el,k){
+    if(+el.dataset.n>1&&!el.dataset.pause)nextSlide(el);
+  });
+},SLIDE_MS);
+
 function search(term){
   cat="All";cur=find(term);
   var t=norm(term);hitName=(cur&&!cur.dests.length)?t:"";
