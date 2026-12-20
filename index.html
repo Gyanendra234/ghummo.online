@@ -50,6 +50,14 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-
 .card p{margin:0;color:var(--muted);font-size:15px}
 .tag{font-size:13px;font-weight:700;color:var(--brand)}
 .card a{display:inline-block;margin-top:12px;color:var(--brand);font-weight:700;font-size:14px}
+.foodh{margin:8px 0 14px;font-size:26px;font-weight:800}
+.fgh{font-size:18px;margin:6px 0 10px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding-bottom:40px}
+.fcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fcard .fe{font-size:30px}
+.fcard h3{font-size:18px;margin:4px 0}
+.fcard p{margin:0;color:var(--muted);font-size:14px}
+.fcard a{display:inline-block;margin-top:8px;color:var(--brand);font-weight:700;font-size:13px}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;margin-bottom:56px}
 .empty h2{font-size:24px;margin-bottom:8px}
 .empty p{color:var(--muted);margin:0 0 14px}
@@ -191,6 +199,55 @@ function find(term){
   D.forEach(function(d){d.p.forEach(function(p){if(norm(p[0]).indexOf(term)>-1||norm(p[1])==term)places.push({d:d,p:p})})});
   return {dests:m,places:places};
 }
+  var FOODR=[["🍛","Garhwali Thali","Local lentils, rice and hill vegetables."],["🍚","Jhangora Kheer","Sweet pudding of barnyard millet."],["🥞","Cafe Breakfast","Pancakes and cakes at Tapovan cafes."],["🍵","Masala Chai","Roadside tea by the Ganga."]];
+var FP=[
+["Popular cafes and restaurants",[
+["Bhūmi Café","https://bhumicafe.com/"],
+["Anna's Mess","https://maps.google.com/?cid=144051693761290025"],
+["Shivani's Cafe","https://shivaniscafe.in/"],
+["Ganga View Cafe","https://gangaviewcafe.com/"],
+["Secret Garden Cafe","http://secretgardencaferishikesh.com/"],
+["Koze Coo Cafe","https://koze-coo-cafe.grexa.site/"],
+["Odyssey Baking","https://maps.google.com/?cid=14611649604410527879"],
+["beMonk Cafe","https://maps.google.com/?cid=5275387345963272534"],
+["RamJhula Restaurant","https://ramjhularestaurant.com/"],
+["The Sitting Elephant","https://ellbeehotels.com/ganga-view/the-sitting-elephant"],
+["Little Buddha Cafe","https://maps.google.com/?cid=14852766774856582957"],
+["Cafe Hamsa Tapovan","https://cafehamsa.com/locations/tapovan/"]]],
+["More places to eat",[
+["Cafe Myo","https://cafe-myo.grexa.site/"],
+["Cafe Prakriti","https://maps.google.com/?cid=11494730974652606610"],
+["Pure Soul Cafe & Organic Kitchen","https://dewaretreat.com/"],
+["Boon Organic Store & Cafe","https://maps.google.com/?cid=12829023786262812301"],
+["Yogi cafe & garden","https://maps.google.com/?cid=1785924337373953260"],
+["Kaafe","https://maps.google.com/?cid=13946447911586188129"],
+["Soul kitchen","https://maps.google.com/?cid=11738418718372197284"],
+["Las Brisas Rishikesh","https://antalyahotels.in/dining/"],
+["TAT Cafe","https://tat-cafe.grexa.site/"],
+["Ciel Rishikesh","https://hotelskinternational.com/dine-in"],
+["Bistro Nirvana","https://www.facebook.com/Bistro-Nirvana-1376300075932790/?ref=bookmarks"],
+["Garh Bhoj Restaurant","https://maps.google.com/?cid=732776278640563442"],
+["The TipTop Restaurant","https://www.instagram.com/the_tiptoprestaurant/"],
+["The FoodLoft","https://the-foodloft.grexa.site/"]]],
+["Gita Bhawan puri spots",[
+["Gita Bhawan Mishthan","https://maps.google.com/?cid=7029565158414130046"],
+["Geeta Bhawan Bhojnalay","https://maps.google.com/?cid=17354231766446735491"],
+["Geeta Bhawan Puri Mithai Dukan (Ganga Vatika, near Ram Jhula taxi stand)",""]]]
+];
+function rishikeshFood(){
+  var h='<h2 class="foodh">What to eat in Rishikesh</h2><div class="fgrid">'+FOODR.map(function(f){
+    return '<div class="fcard"><span class="fe" aria-hidden="true">'+f[0]+'</span><h3>'+esc(f[1])+'</h3><p>'+esc(f[2])+'</p><a href="https://www.google.com/maps/search/'+encodeURIComponent(f[1]+" Rishikesh")+'" target="_blank" rel="noopener">Find it nearby</a></div>';
+  }).join("")+'</div><h2 class="foodh">Cafes and restaurants in Rishikesh</h2>';
+  FP.forEach(function(g){
+    h+='<h3 class="fgh">'+esc(g[0])+'</h3><div class="fgrid">'+g[1].map(function(p){
+      var u=p[1],isMap=u.indexOf("maps.google.com")>-1;
+      var maps=isMap?u:"https://www.google.com/maps/search/"+encodeURIComponent(p[0]+" Rishikesh");
+      var kind=u.indexOf("facebook.com")>-1?"Facebook page":u.indexOf("instagram.com")>-1?"Instagram page":"Website";
+      return '<div class="fcard"><h3>'+esc(p[0])+'</h3><a href="'+esc(maps)+'" target="_blank" rel="noopener">Google Maps</a>'+(u&&!isMap?' &nbsp; <a href="'+esc(u)+'" target="_blank" rel="noopener">'+kind+'</a>':'')+'</div>';
+    }).join("")+'</div>';
+  });
+  return h;
+}
 function render(){
   if(!cur){out.innerHTML="";return}
   var r=cur;
@@ -209,7 +266,7 @@ function render(){
       var hit=hitName&&norm(p[0]).indexOf(hitName)>-1;
       return '<article class="card'+(hit?" hit":"")+'"><div class="ph" data-place="'+esc(p[0])+'" data-city="'+esc(d.n)+'" style="background-color:'+d.h[0]+'" role="img" aria-label="Photo of '+esc(p[0])+'">'+d.e+'</div><div class="body"><span class="tag">'+p[1]+"</span><h3>"+esc(p[0])+"</h3><p>"+esc(p[2])+'</p><a href="https://www.google.com/maps/search/'+encodeURIComponent(p[0]+" "+d.n)+'" target="_blank" rel="noopener">Open in Maps</a></div></article>'
     }).join(""):'<p class="label">No '+esc(cat)+' places here. Choose another type.</p>')+"</div>";
-  });
+     if(d.n=="Rishikesh")html+=rishikeshFood();});
   out.innerHTML=html;
   loadPhotos();
 }
