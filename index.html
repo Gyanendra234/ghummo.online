@@ -131,7 +131,10 @@ var D=[
 ["Patna Waterfall","Nature","Forest waterfall reached by a trek, popular for a cool dip."],
 ["Neelkanth Mahadev Temple","Heritage","Hill temple of Lord Shiva about 32 km from town."],
 ["Janki Jhula","Heritage","Suspension bridge across the Ganga, quieter than Laxman Jhula."],
-["Parmarth Niketan","Culture","Large ashram on the Ganga, known for its evening aarti."]]},
+["Parmarth Niketan","Culture","Large ashram on the Ganga, known for its evening aarti."]
+["Garang Gali","Adventure","Narrow cliffside trekking path on a quiet trail, reached on foot."],
+["Balkumari Temple","Heritage","Hilltop shrine of Goddess Balkumari, reached by about 400 stone steps."],
+["Kaudiyala Beach","Beach","Sandy Ganga riverbank on the Rishikesh-Badrinath highway, known as a rafting start point."]]},
 {n:"Haridwar",c:"India",e:"🪔",h:["#c2410c","#7c2d12"],t:"Sacred Ganga town where the river leaves the hills.",p:[
 ["Har Ki Pauri","Culture","Main ghat with a famous evening Ganga Aarti."],
 ["Mansa Devi Temple","Heritage","Hilltop temple reached by ropeway."],
@@ -274,7 +277,8 @@ var cache={},SLIDE_MS=3000,PHOTO_DIR="photos",MAX_PHOTOS=8,EXTS=["jpg","jpeg","p
 ALIAS={"neer-garh-waterfall":["neer"]};
 function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function tryImg(src){return new Promise(function(res){var im=new Image();im.onload=function(){res(src)};im.onerror=function(){res(null)};im.src=src})}
-var PHOTOS={
+//photos-----------------------------------------------------------------------------------------------------------------------
+  var PHOTOS={
   "neer-garh-waterfall":["NEER/neer1.png","NEER/neer2.png","NEER/neer3.png"],
   "tapovan":["TAPOVAN/tapovan1.png","TAPOVAN/tapovan2.png","TAPOVAN/tapovan3.png"],
   "laxman-jhula":["LAXMANJHULA/laxmanjhula1.png","LAXMANJHULA/laxmanjhula2.png","LAXMANJHULA/laxmanjhula3.png"],
@@ -284,7 +288,10 @@ var PHOTOS={
   "patna-waterfall":["PATNAWATERFALL/patnawaterfall1.png","PATNAWATERFALL/patnawaterfall2.png","PATNAWATERFALL/patnawaterfall3.png"],
    "neelkanth-mahadev-temple":["NEELKANTHMAHADEVTEMPLE/neelkanthmahadevtemple1.png","NEELKANTHMAHADEVTEMPLE/neelkanthmahadevtemple2.png","NEELKANTHMAHADEVTEMPLE/neelkanthmahadevtemple3.png"],
    "janki-jhula":["JANKIJHULA/jankijhula1.png","JANKIJHULA/jankijhula2.png","JANKIJHULA/jankijhula3.png"],
-   "parmarth-niketan":["PARMARTHNIKETAN/parmarthniketan1.png","PARMARTHNIKETAN/parmarthniketan2.png","PARMARTHNIKETAN/parmarthniketan3.png"]
+   "parmarth-niketan":["PARMARTHNIKETAN/parmarthniketan1.png","PARMARTHNIKETAN/parmarthniketan2.png","PARMARTHNIKETAN/parmarthniketan3.png"],
+  "garang-gali":["GARANGGALI/garanggali1.png","GARANGGALI/garanggali2.png","GARANGGALI/garanggali3.png"],
+"balkumari-temple":["BALKUMARITEMPLE/balkumaritemple1.png","BALKUMARITEMPLE/balkumaritemple2.png","BALKUMARITEMPLE/balkumaritemple3.png"],
+"kaudiyala-beach":["KAUDIYALABEACH/kaudiyalabeach1.png","KAUDIYALABEACH/kaudiyalabeach2.png","KAUDIYALABEACH/kaudiyalabeach3.png"]
 };
 function getPhotos(place,city){
   return Promise.resolve(PHOTOS[slug(place)]||[]);
