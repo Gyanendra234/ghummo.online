@@ -58,6 +58,13 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-
 .fcard h3{font-size:18px;margin:4px 0}
 .fcard p{margin:0;color:var(--muted);font-size:14px}
 .fcard a{display:inline-block;margin-top:8px;color:var(--brand);font-weight:700;font-size:13px}
+.bgs{position:absolute;top:0;left:0;right:0;height:620px;z-index:-1;overflow:hidden}
+.bgs div{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:center top;transform:translateX(100%);transition:transform 1.2s ease}
+.bgs div.on{transform:translateX(0)}
+.bgs div.out{transform:translateX(-100%)}
+.bgs div.reset{transition:none;transform:translateX(100%)}
+.bgs::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(to bottom,rgba(6,22,30,.50) 0%,rgba(6,22,30,.30) 55%,var(--bg) 100%)}
+header .logo,header h1,header p{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;margin-bottom:56px}
 .empty h2{font-size:24px;margin-bottom:8px}
 .empty p{color:var(--muted);margin:0 0 14px}
@@ -349,6 +356,21 @@ document.addEventListener("click",function(e){
 });
 document.getElementById("names").innerHTML=D.map(function(d){return '<option value="'+esc(d.n)+'">'}).join("");
 sugs.innerHTML=D.map(function(d){return '<button class="chip" data-d="'+esc(d.n)+'">'+d.e+" "+esc(d.n)+"</button>"}).join("");
+  (function(){
+  var imgs=["BACKGROUND/background1.webp","BACKGROUND/background2.webp","BACKGROUND/background3.webp","BACKGROUND/background4.webp"];
+  var box=document.createElement("div");box.className="bgs";
+  imgs.forEach(function(u,i){var d=document.createElement("div");d.style.backgroundImage='url("'+u+'")';if(i==0)d.className="on";box.appendChild(d)});
+  document.body.insertBefore(box,document.body.firstChild);
+  var k=0,s=box.children;
+  setInterval(function(){
+    var n=(k+1)%s.length;
+    s[n].className="reset";
+    void s[n].offsetWidth;
+    s[k].className="out";
+    s[n].className="on";
+    k=n;
+  },6000);
+})();
 </script>
 </body>
 </html>
