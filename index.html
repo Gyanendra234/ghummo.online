@@ -307,6 +307,7 @@ function rishikeshFood(){
   });
   return h;
 }
+  // DISHES....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
 var SHIMLA_DISHES=[["🍛","Chana Madra","Chickpeas cooked in yoghurt, a Himachali dish."],["🍞","Siddu","Steamed stuffed bread served with ghee."],["🥟","Momos","Hot dumplings on Mall Road."],["🥧","Apple Pie","Warm apple pie, a Shimla cafe favourite."],["☕","Filter Coffee and Dosa","South Indian classics at the old coffee house."],["🍵","Pahadi Chai","Hill-style tea at hillside cafes."]];
 var SHIMLA_PLACES=[
 ["Mall Road and Ridge cafes",[
@@ -323,6 +324,28 @@ var SHIMLA_PLACES=[
 ["Cafe Simla Times","Cafe known for quirky decor and live music."],
 ["Cafe Argyle House","Busy cafe on Mall Road near the Tourism Lift."],
 ["Just Baked By Tripti","Cafe in New Shimla with pizzas, North Indian snacks and coffee."]]]
+];
+  var DELHI_DISHES=[["🍗","Butter Chicken","Said to have been invented at Moti Mahal, Daryaganj, in the 1950s."],["🫓","Stuffed Parathas","Hot parathas with potato, paneer or other fillings from Paranthe Wali Gali."],["🥣","Dahi Bhalla","Soft lentil dumplings with yoghurt and chutney."],["🥔","Delhi Chaat","Aloo tikki, papri chaat and golgappe from street carts."],["🍢","Mughlai Kebabs","Seekh and tandoori kebabs near Jama Masjid."],["🍨","Daulat ki Chaat","Airy milk-foam dessert of Old Delhi, a winter treat."]];
+var DELHI_PLACES=[
+["Old Delhi (Chandni Chowk and Jama Masjid)",[
+["Karim's","Famous Mughlai restaurant in the lanes near Jama Masjid."],
+["Paranthe Wali Gali","Narrow lane in Chandni Chowk lined with paratha shops."],
+["Pandit Gaya Prasad Shiv Charan Paranthe Wale","Well-known paratha shop in Paranthe Wali Gali."],
+["Natraj Dahi Bhalla Corner","Open since 1940, known for dahi bhalla and aloo tikki."],
+["Bishan Swaroop Chaat Bhandar","Chaat shop close to Natraj Dahi Bhalla."],
+["Al Jawahar","Mughlai restaurant next door to Karim's."],
+["Aslam Chicken Corner","Old Delhi stop for chicken dishes."],
+["Kuremal Mohan Lal Kulfi Wale","Old Delhi kulfi shop."],
+["Jung Bahadur Kachori Wala","Chandni Chowk stall known for kachori."],
+["Khemchand Adesh Kumar Daulat Ki Chaat","Stall known for Daulat ki chaat."],
+["Moti Mahal Daryaganj","The original Moti Mahal, famous in the history of butter chicken."]]],
+["Connaught Place and more of Delhi",[
+["Khan Chacha","Khan Market spot famous for kebab rolls and tikkas."],
+["Kake Da Hotel","Connaught Place restaurant known for parathas and North Indian food."],
+["Saravana Bhavan","South Indian vegetarian restaurant in Connaught Place."],
+["Wenger's Deli","Old Connaught Place deli for pastries and snacks."],
+["Gulati Restaurant","Long-running North Indian restaurant."],
+["Rajinder Da Dhaba","North Indian dhaba-style restaurant."]]]
 ];
 function render(){
   if(!cur){out.innerHTML="";return}
@@ -344,6 +367,7 @@ function render(){
     }).join(""):'<p class="label">No '+esc(cat)+' places here. Choose another type.</p>')+"</div>";
      if(d.n=="Rishikesh")html+=rishikeshFood();
      if(d.n=="Shimla")html+=foodSection("Shimla",SHIMLA_DISHES,SHIMLA_PLACES);
+         if(d.n=="Delhi")html+=foodSection("Delhi",DELHI_DISHES,DELHI_PLACES);
   });
   out.innerHTML=html;
   loadPhotos();
