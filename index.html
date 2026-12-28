@@ -570,7 +570,7 @@ document.addEventListener("click",function(e){
 document.getElementById("names").innerHTML=D.map(function(d){return '<option value="'+esc(d.n)+'">'}).join("");
 sugs.innerHTML=D.map(function(d){return '<button class="chip" data-d="'+esc(d.n)+'">'+d.e+" "+esc(d.n)+"</button>"}).join("");
   (function(){
-  var imgs=["BACKGROUND/background1.webp","BACKGROUND/background2.webp","BACKGROUND/background3.webp","BACKGROUND/background4.webp"];
+  var imgs=["BACKGROUND/background1.webp","BACKGROUND/background2.webp","BACKGROUND/background3.webp","BACKGROUND/background4.webp","BACKGROUND/backgt2_clean.webp","BACKGROUND/backgt_clean.webp","BACKGROUND/bght2_clean.webp"];
   var box=document.createElement("div");box.className="bgs";
   imgs.forEach(function(u,i){var d=document.createElement("div");d.style.backgroundImage='url("'+u+'")';if(i==0)d.className="on";box.appendChild(d)});
   document.body.insertBefore(box,document.body.firstChild);
