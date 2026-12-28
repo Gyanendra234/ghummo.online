@@ -66,6 +66,20 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;margin-bottom:56px}
 .empty h2{font-size:24px;margin-bottom:8px}
 .empty p{color:var(--muted);margin:0 0 14px}
+  header{text-align:center;background:none;border-radius:0;margin-top:0;padding:36px 0 28px}
+.logo-img{display:block;margin:0 auto 18px;width:150px;max-width:50vw;height:auto;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+header h1,header p{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+header h1{margin-left:auto;margin-right:auto}
+header p{margin:14px auto 28px}
+.search{margin-left:auto;margin-right:auto;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 6px 6px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.search input{color:#fff}
+.search input::placeholder{color:rgba(255,255,255,.7)}
+.sicon{flex:none;color:rgba(255,255,255,.8)}
+.search button{border-radius:999px;padding:12px 26px;box-shadow:0 0 18px rgba(242,169,0,.55)}
+.sugs{justify-content:center}
+header .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+header .chip:hover{border-color:#fff}
+footer{text-align:center}
 .label{font-weight:700;margin:6px 0 10px}
 footer{color:var(--muted);font-size:14px;padding-bottom:32px}
 @media (max-width:480px){.search button{padding:0 14px}.dest{padding:22px}}
@@ -74,10 +88,11 @@ footer{color:var(--muted);font-size:14px;padding-bottom:32px}
 <body>
 <div class="wrap">
 <header>
-  <div class="logo">GHUMMO</div>
+ <img class="logo-img" src="logo.png" alt="GHUMMO Travel and Explore">
   <h1>Where do you want to go?</h1>
   <p>Search a city or country and see the best places to visit, eat and explore there.</p>
   <div class="search" role="search">
+    <svg class="sicon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Try Jaipur, Paris, Bali…" aria-label="Search a destination or place" autocomplete="off" list="names">
     <datalist id="names"></datalist>
     <button id="go" type="button">Search</button>
