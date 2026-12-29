@@ -423,6 +423,21 @@ var VARANASI_PLACES=[
 ["Badal Thandai","Convenient thandai spot in Godowlia, on Sonapura Road.","https://www.google.com/maps/place//data=!4m2!3m1!1s0x398e2e1d9fd6bc99:0x5f30a07c49015f2d"],
 ["Netaji Paan Bhandar","Classic Banarasi paan on Godowlia Road near Chowk.","https://www.google.com/maps/place//data=!4m2!3m1!1s0x398e2e1ecd05b833:0xd67f58afa1ceb001"]]]
 ];
+  var KANPUR_DISHES=[["🍬","Thaggu Ke Laddu","Famous khoya and semolina laddu, a Kanpur icon for over 50 years."],["🍦","Badnaam Kulfi","Rich kulfi from the Thaggu Ke Laddu shops."],["🥛","Malai Makkhan","Airy milk-froth dessert, a winter speciality."],["🥔","Kanpur Chaat","Aloo tikki, papdi chaat and basket chaat from the lanes."],["🥟","Samosa and Kachori","Crisp samosas and kachori with tangy chutneys."],["🍛","Awadhi Biryani","Biryani and kebabs in the Awadhi style."]];
+var KANPUR_PLACES=[
+["Sweets and desserts",[
+["Thaggu Ke Laddu","Famous sweet shop with outlets around the city, including Parade Road and Swaroop Nagar."],
+["Banarasi Mishthan Bhandar","Known for pure ghee motichoor laddus."],
+["Gopal Misthan Bhandar (Hathras Wale)","Local favourite for balushahi."],
+["Ghosh Misthan Bhandar","Well-known for rasgulla, on 80 Feet Road."]]],
+["Chaat and street food",[
+["Hanuman Chaat Bhandar","Popular chaat and samosa stop."],
+["Ramswaroop Chaat","Chaat stall on Birhana Road."],
+["Pappu Samose Wale","Local samosa shop."]]],
+["Biryani and kebabs",[
+["Baba Biryani","Around 50 years old, known for Awadhi-style biryani and kebabs."],
+["Makhan Singh Biryani","Biryani and kebabs in Arya Nagar."]]]
+];
 function render(){
   if(!cur){out.innerHTML="";return}
   var r=cur;
@@ -445,6 +460,7 @@ function render(){
      if(d.n=="Shimla")html+=foodSection("Shimla",SHIMLA_DISHES,SHIMLA_PLACES);
          if(d.n=="Delhi")html+=foodSection("Delhi",DELHI_DISHES,DELHI_PLACES);
          if(d.n=="Varanasi")html+=foodSectionL("Varanasi",VARANASI_DISHES,VARANASI_PLACES);
+         if(d.n=="Kanpur")html+=foodSectionL("Kanpur",KANPUR_DISHES,KANPUR_PLACES);
   });
   out.innerHTML=html;
   loadPhotos();
