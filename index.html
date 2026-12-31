@@ -64,7 +64,7 @@ button:focus-visible,.chip:focus-visible{outline:3px solid var(--brand);outline-
 .bgs div{position:absolute;top:0;left:0;right:0;bottom:0;background-size:cover;background-position:center;opacity:0;z-index:0;transition:opacity 3s ease-in-out}
 .bgs div.prev{opacity:1;z-index:1;transition:none}
 .bgs div.on{opacity:1;z-index:2}
-.bgs::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;background:color-mix(in srgb,var(--bg) 68%,transparent)}
+.bgs::after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;background:linear-gradient(to bottom,rgba(8,24,30,.55) 0%,rgba(8,24,30,.65) 100%)}
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:28px;margin-bottom:56px}
 .empty h2{font-size:24px;margin-bottom:8px}
 .empty p{color:var(--muted);margin:0 0 14px}
@@ -85,6 +85,7 @@ footer{text-align:center}
 .label{font-weight:700;margin:6px 0 10px}
 footer{color:var(--muted);font-size:14px;padding-bottom:32px}
 @media (max-width:480px){.search button{padding:0 14px}.dest{padding:22px}}
+  :root{color-scheme:dark;--bg:#0c1d24;--surface:#132a33;--ink:#e6f2f5;--muted:#9bb5be;--line:#23424d;--brand:#5cc3d3;--accent:#f2b72e}
 </style>
 </head>
 <body>
