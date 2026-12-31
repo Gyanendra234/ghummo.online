@@ -86,6 +86,14 @@ footer{text-align:center}
 footer{color:var(--muted);font-size:14px;padding-bottom:32px}
 @media (max-width:480px){.search button{padding:0 14px}.dest{padding:22px}}
   :root{color-scheme:dark;--bg:#0c1d24;--surface:#132a33;--ink:#e6f2f5;--muted:#9bb5be;--line:#23424d;--brand:#5cc3d3;--accent:#f2b72e}
+  .sugbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin:8px 0 48px}
+.sugbox .foodh{margin-top:0}
+.sugp{color:var(--muted);margin:0 0 12px}
+.sugin{display:block;width:100%;margin-bottom:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.sugin:focus{outline:2px solid var(--brand);outline-offset:1px}
+.sugbtn{border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font:700 16px "DM Sans",sans-serif;padding:12px 22px;cursor:pointer}
+.sugbtn:disabled{opacity:.6;cursor:wait}
+.sugmsg{margin-left:12px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -439,6 +447,34 @@ var KANPUR_PLACES=[
 ["Baba Biryani","Around 50 years old, known for Awadhi-style biryani and kebabs."],
 ["Makhan Singh Biryani","Biryani and kebabs in Arya Nagar."]]]
 ];
+  //FORM-----------------------------------------------------------------------------------------------------------------------------------------------------
+  var SUGGEST_ENDPOINT="";
+var SUGGEST_EMAIL="gyanendrakumar17062004@gmail.com";
+function suggestHtml(city){
+  return '<section class="sugbox" data-city="'+esc(city)+'"><h2 class="foodh">Know a place we missed in '+esc(city)+'?</h2><p class="sugp">Tell us and we will add it to the site.</p>'
+  +'<input class="sugin" name="place" maxlength="120" placeholder="Place name" aria-label="Place name">'
+  +'<textarea class="sugin" name="note" rows="3" maxlength="500" placeholder="Where is it and why should we add it?" aria-label="Details"></textarea>'
+  +'<input class="sugin" name="who" maxlength="80" placeholder="Your name (optional)" aria-label="Your name">'
+  +'<button type="button" class="sugbtn">Send suggestion</button><span class="sugmsg" role="status"></span></section>';
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".sugbtn");if(!b)return;
+  var box=b.closest(".sugbox"),city=box.dataset.city;
+  var place=box.querySelector("[name=place]").value.trim(),note=box.querySelector("[name=note]").value.trim(),who=box.querySelector("[name=who]").value.trim();
+  var msg=box.querySelector(".sugmsg");
+  if(!place){msg.textContent="Please type the place name.";return}
+  if(SUGGEST_ENDPOINT){
+    b.disabled=true;msg.textContent="Sending...";
+    fetch(SUGGEST_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({city:city,place:place,note:note,name:who})})
+    .then(function(r){if(!r.ok)throw 0;msg.textContent="Thank you! Your suggestion was sent.";box.querySelectorAll(".sugin").forEach(function(i){i.value=""})})
+    .catch(function(){msg.textContent="Could not send. Please try again later."})
+    .then(function(){b.disabled=false});
+  }else if(SUGGEST_EMAIL){
+    location.href="mailto:"+SUGGEST_EMAIL+"?subject="+encodeURIComponent("Suggestion for "+city+": "+place)+"&body="+encodeURIComponent("City: "+city+"\nPlace: "+place+"\nDetails: "+note+"\nFrom: "+who);
+    msg.textContent="Your email app should open. Please press Send there.";
+  }else{msg.textContent="Suggestions are not set up yet."}
+});
+  //FORM-------------------------------------------------------------------------------------------------------------------------------------------------------------
 function render(){
   if(!cur){out.innerHTML="";return}
   var r=cur;
@@ -462,6 +498,7 @@ function render(){
          if(d.n=="Delhi")html+=foodSection("Delhi",DELHI_DISHES,DELHI_PLACES);
          if(d.n=="Varanasi")html+=foodSectionL("Varanasi",VARANASI_DISHES,VARANASI_PLACES);
          if(d.n=="Kanpur")html+=foodSectionL("Kanpur",KANPUR_DISHES,KANPUR_PLACES);
+             html+=suggestHtml(d.n);
   });
   out.innerHTML=html;
   loadPhotos();
